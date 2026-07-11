@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>郑文博 - 简历</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+    background: #f5f5f5;
+    padding: 40px 20px;
+    color: #333;
+}
+.page {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 50px 55px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border-radius: 4px;
+}
+.header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.name {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1f4e79;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+.subtitle {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 10px;
+}
+.links {
+    font-size: 13px;
+    color: #666;
+}
+.links a {
+    color: #0066cc;
+    text-decoration: none;
+    margin: 0 8px;
+}
+.links a:hover { text-decoration: underline; }
+
+.section {
+    margin-top: 22px;
+}
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f4e79;
+    border-bottom: 1.5px solid #1f4e79;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.entry {
+    margin-bottom: 14px;
+}
+.entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2px;
+}
+.entry-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: #222;
+}
+.entry-date {
+    font-size: 13px;
+    color: #666;
+    font-style: italic;
+}
+.entry-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 4px;
+}
+
+ul {
+    margin-left: 1.4em;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #444;
+}
+li { margin-bottom: 2px; }
+
+.skills-table {
+    width: 100%;
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: #444;
+}
+.skills-table td:first-child {
+    font-weight: 700;
+    color: #222;
+    width: 110px;
+    vertical-align: top;
+}
+
+.self-eval ul {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: #444;
+}
+.self-eval li { margin-bottom: 4px; }
+
+@media print {
+    body { background: #fff; padding: 0; }
+    .page { box-shadow: none; padding: 40px 50px; }
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+    <div class="name">郑文博</div>
+    <div class="subtitle">福州大学 · 电子信息工程 · 本科大一</div>
+    <div class="links">
+        <a href="https://github.com/random25160765-collab">GitHub: random25160765-collab</a> |
+        <a href="https://random25160765-collab.github.io">Blog</a> |
+        <a href="mailto:your-email@example.com">your-email@example.com</a>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">教育背景</div>
+    <div class="entry">
+        <div class="entry-header">
+            <span class="entry-title">福州大学</span>
+            <span class="entry-date">2025.09 — 至今</span>
+        </div>
+        <div class="entry-sub">电子信息工程 · 本科</div>
+        <ul>
+            <li>大一在读，主修方向：集成电路与系统软件</li>
+        </ul>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">项目经历</div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <span class="entry-title">AI 加速卡建模项目</span>
+            <span class="entry-date">2026.06 — 至今</span>
+        </div>
+        <div class="entry-sub">QEMU 训练营项目阶段</div>
+        <ul>
+            <li>负责基于 QEMU 的虚拟 GPU 建模，从零搭建类 CUDA 风格的最小 AI 软件栈</li>
+            <li>完成 SIMT 核指令模拟器设计、设备驱动对接、算子库与运行时库开发</li>
+            <li>在虚拟 GPU 上成功跑通 CNN 推理的完整流程</li>
+            <li>技术栈：QEMU / C / 体系结构 / GPU 驱动 / AI 编译器</li>
+        </ul>
+    </div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <span class="entry-title">QEMU 训练营 2026</span>
+            <span class="entry-date">2026.04 — 2026.06</span>
+        </div>
+        <div class="entry-sub">GPU 方向专业阶段</div>
+        <ul>
+            <li>完成 Vortex SimX 仿真引擎源码解读，深入分析 SimObject、SimPort、SimEvent 框架设计</li>
+            <li>实现 NEMU 风格宏系统，优化指令模拟器性能</li>
+            <li>探索 Vortex/POCL 桥接方案，搭建可观测系统辅助调试</li>
+        </ul>
+    </div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <span class="entry-title">"一生一芯" 计划</span>
+            <span class="entry-date">2025.12 — 2026.02</span>
+        </div>
+        <div class="entry-sub">EF 段学习</div>
+        <ul>
+            <li>完成处理器设计 EF 段课程，掌握数字电路设计、Verilog HDL、CPU 流水线基础</li>
+            <li>通过理论学习与实验验证，建立从 RTL 到 SoC 的完整认知链路</li>
+        </ul>
+    </div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <span class="entry-title">STM32 嵌入式开发</span>
+            <span class="entry-date">2025.10</span>
+        </div>
+        <div class="entry-sub">个人学习项目</div>
+        <ul>
+            <li>学习 STM32 微控制器基础开发，掌握 GPIO、定时器、中断、串口通信等外设使用</li>
+        </ul>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">技术能力</div>
+    <table class="skills-table">
+        <tr><td>编程语言：</td><td>C / Python / Verilog HDL / 汇编（RISC-V）</td></tr>
+        <tr><td>体系结构：</td><td>RISC-V / SIMT / GPU 微架构 / 数字电路设计</td></tr>
+        <tr><td>系统软件：</td><td>QEMU / Linux 驱动 / 设备模拟 / 运行时库</td></tr>
+        <tr><td>工具链：</td><td>Git / LaTeX / Makefile / GDB / 逻辑分析仪</td></tr>
+        <tr><td>AI 软件栈：</td><td>类 CUDA 运行时 / 算子库 / CNN 推理优化</td></tr>
+    </table>
+</div>
+
+<div class="section self-eval">
+    <div class="section-title">自我评价</div>
+    <ul>
+        <li><strong>学习能力强：</strong>2025 年 8 月首次接触计算机，一年内完成从 Python 基础到 AI 加速卡系统级建模的跨越</li>
+        <li><strong>工程实践导向：</strong>注重动手验证，所有学习均以可运行、可复现的项目为载体</li>
+        <li><strong>技术写作习惯：</strong>维护技术博客（<a href="https://random25160765-collab.github.io">random25160765-collab.github.io</a>），定期输出源码解读与实验总结</li>
+        <li><strong>目标明确：</strong>致力于成为集成电路与系统软件领域的核心技术研发者</li>
+    </ul>
+</div>
+
+</div>
+</body>
+</html>

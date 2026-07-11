@@ -1,7 +1,9 @@
 SRC_DIR  = src
 PDF_DIR  = pdf
 TEX      = $(wildcard $(SRC_DIR)/*.tex)
-PDFS     = $(patsubst $(SRC_DIR)/%.tex,$(PDF_DIR)/%.pdf,$(TEX))
+HTML     = $(wildcard $(SRC_DIR)/*.html)
+TEX_PDF  = $(patsubst $(SRC_DIR)/%.tex,$(PDF_DIR)/%.pdf,$(TEX))
+HTML_PDF = $(patsubst $(SRC_DIR)/%.html,$(PDF_DIR)/%.pdf,$(HTML))
 ENGINE   = xelatex
 LATEXMK  = latexmk -$(ENGINE) -interaction=nonstopmode
 
@@ -12,11 +14,17 @@ all: build
 pull:
 	git pull origin main
 
-build: $(PDFS)
+build: $(TEX_PDF) $(HTML_PDF)
 
+# LaTeX 编译
 $(PDF_DIR)/%.pdf: $(SRC_DIR)/%.tex
 	@mkdir -p $(PDF_DIR)
 	cd $(SRC_DIR) && $(LATEXMK) -output-directory=../$(PDF_DIR) $(notdir $<)
+
+# HTML 转 PDF
+$(PDF_DIR)/%.pdf: $(SRC_DIR)/%.html
+	@mkdir -p $(PDF_DIR)
+	node html2pdf.js
 
 clean:
 	cd $(SRC_DIR) && $(LATEXMK) -C

@@ -17,6 +17,10 @@
 *.swp
 *.swo
 
+# Node.js
+node_modules/
+package-lock.json
+
 # 系统文件
 .DS_Store
 Thumbs.db
