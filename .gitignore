@@ -1,17 +1,3 @@
-# LaTeX 编译产物
-*.aux
-*.log
-*.out
-*.toc
-*.lof
-*.lot
-*.bbl
-*.blg
-*.fdb_latexmk
-*.fls
-*.synctex.gz
-*.xdv
-
 # 编辑器临时文件
 *~
 *.swp
@@ -20,6 +6,9 @@
 # Node.js
 node_modules/
 package-lock.json
+
+# 生成产物
+pdf/
 
 # 系统文件
 .DS_Store

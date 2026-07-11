@@ -1,37 +1,40 @@
 # Resume
 
-个人简历，使用 LaTeX + XeLaTeX 撰写。
+个人简历，使用 HTML + Puppeteer 生成 PDF。
 
 ## 目录
 
 ```
 .
-├── src/              # LaTeX 源码
-│   └── resume.tex    # 简历主文件
-├── pdf/              # 编译产物（PDF）
-├── .ide/Dockerfile   # 编译环境
-├── Makefile          # 编译脚本
-├── .gitignore
+├── src/                  # 源码
+│   └── resume.html       # 简历 HTML
+├── pdf/                  # 生成的 PDF
+├── html2pdf.js           # HTML → PDF 转换脚本
+├── .ide/Dockerfile       # Docker 构建环境
+├── Makefile              # 构建脚本
+├── package.json
 └── README.md
 ```
 
-## 编译
+## 本地构建
 
 ```bash
-# 编译简历
-make
+# 安装依赖
+npm install
 
-# 清理中间文件
-make clean
+# 生成 PDF
+make
+# 或
+node html2pdf.js
 ```
 
-## Docker 编译
+## Docker 构建
 
 ```bash
 docker build -t resume-builder -f .ide/Dockerfile .
 docker run --rm -v $(pwd):/workspace resume-builder
 ```
 
-## 字体
+## 自定义
 
-默认使用 Fandol 字体集（随 TeX Live 自带）。如需使用系统字体（思源等），修改 `src/resume.tex` 中的 `\setCJKmainfont`。
+编辑 `src/resume.html`，修改内容后重新运行 `make` 即可。

@@ -1,17 +1,12 @@
 {
-  "name": "workspace",
+  "name": "my-resume",
   "version": "1.0.0",
-  "description": "个人简历，使用 LaTeX + XeLaTeX 撰写。",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "description": "个人简历，使用 HTML + Puppeteer 生成 PDF。",
+  "main": "html2pdf.js",
   "repository": {
     "type": "git",
     "url": "https://cnb.cool/random-2026/my_resume.git"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "dependencies": {
     "puppeteer": "^25.3.0"

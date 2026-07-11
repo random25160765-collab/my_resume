@@ -1,17 +1,16 @@
-FROM debian:trixie
+FROM node:22-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    texlive-latex-base \
-    texlive-latex-recommended \
-    texlive-latex-extra \
-    texlive-fonts-recommended \
-    texlive-fonts-extra \
-    texlive-xetex \
-    texlive-lang-chinese \
-    texlive-pictures \
-    latexmk \
-    make \
+    chromium \
+    libgbm1 \
+    libasound2 \
+    fonts-noto-cjk \
     && rm -rf /var/lib/apt/lists/*
 
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+
 WORKDIR /workspace
-ENTRYPOINT ["make"]
+COPY package.json ./
+RUN npm install
+
+ENTRYPOINT ["node", "html2pdf.js"]
