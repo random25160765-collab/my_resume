@@ -5,6 +5,14 @@
 \usepackage{titlesec}
 \usepackage{hyperref}
 \usepackage{xcolor}
+\usepackage{fontspec}
+
+% Font Awesome 图标（直接加载 OTF）
+\newfontfamily{\faSolid}[Path=../fonts/]{FontAwesome5Free-Solid-900.otf}
+\newfontfamily{\faBrands}[Path=../fonts/]{FontAwesome5Brands-Regular-400.otf}
+\newcommand{\faGithub}{{\faBrands\symbol{"F09B}}}
+\newcommand{\faRss}{{\faSolid\symbol{"F09E}}}
+\newcommand{\faEnvelope}{{\faSolid\symbol{"F0E0}}}
 
 \definecolor{heading}{RGB}{31, 78, 121}
 \definecolor{link}{RGB}{0, 102, 204}
@@ -36,9 +44,9 @@
 \begin{center}
     {\Huge\bfseries\color{heading} 郑文博}\\[6pt]
     {\large 福州大学 · 电子信息工程 · 本科大一}\\[4pt]
-    \href{https://github.com/random25160765-collab}{GitHub: random25160765-collab} \quad
-    \href{https://random25160765-collab.github.io}{Blog: random25160765-collab.github.io} \quad
-    \href{mailto:your-email@example.com}{Email: your-email@example.com}
+    \faGithub\ \href{https://github.com/random25160765-collab}{random25160765-collab} \quad
+    \faRss\ \href{https://random25160765-collab.github.io}{random25160765-collab.github.io} \quad
+    \faEnvelope\ \href{mailto:your-email@example.com}{your-email@example.com}
 \end{center}
 
 \vspace{4pt}
