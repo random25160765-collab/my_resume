@@ -1,8 +1,8 @@
 % ============================================================
-%  风格二：现代侧边栏（Awesome-CV 风格）
-%  顶部横幅 + 左侧信息栏 + 右侧内容
+%  现代侧边栏简历
+%  顶部横幅 + 全高左侧边栏 + 右侧内容
 % ============================================================
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 \usepackage{ctex}
 \usepackage[margin=0pt]{geometry}
 \usepackage{enumitem}
@@ -26,93 +26,96 @@
 \definecolor{sidefg}{RGB}{210,230,252}
 \definecolor{accent}{RGB}{60,140,210}
 
-\hypersetup{colorlinks=true,urlcolor=accent}
+\hypersetup{colorlinks=true,urlcolor=sidefg}
 \pagestyle{empty}
 
-\titleformat{\section}{\Large\bfseries\color{sidebg}}{}{0em}{}[\vspace{-2pt}{\color{sidebg}\rule{\textwidth}{1pt}}]
-\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titleformat{\section}{\large\bfseries\color{sidebg}}{}{0em}{}[\vspace{-2pt}{\color{sidebg}\rule{\textwidth}{1pt}}]
+\titlespacing*{\section}{0pt}{0pt}{3pt}
+
+\setlength{\parindent}{0pt}
 
 \begin{document}
 
-% ===== 顶部横幅 =====
+% ===== 顶部横幅背景 =====
 \begin{tikzpicture}[remember picture,overlay]
-    \fill[sidebg] (current page.north west) rectangle ++(\paperwidth,-3.2cm);
+    \fill[sidebg] (current page.north west) rectangle ++(\paperwidth,-2.4cm);
 \end{tikzpicture}
 
-\vspace{0.3cm}
-\begin{center}
-    \includegraphics[width=1.6cm,height=1.6cm,clip]{../avatar.png}\\[6pt]
-    {\fontsize{22pt}{26pt}\selectfont\bfseries\color{white} 郑文博}\\
-    \vspace{4pt}
-    {\large\color{sidefg} 电子信息工程 · 福州大学 · 本科}
-\end{center}
+% ===== 顶部内容 =====
+\noindent
+\begin{minipage}[t][2.4cm][c]{\textwidth}
+\centering
+    \includegraphics[width=1.2cm,height=1.2cm,clip]{../avatar.png}\\[2pt]
+    {\fontsize{18pt}{21pt}\selectfont\bfseries\color{white} 郑文博}\\[2pt]
+    {\small\color{sidefg} 电子信息工程 · 福州大学 · 本科}\par
+\end{minipage}
 
-\vspace{0.6cm}
+% ===== 左侧边栏背景 =====
+\begin{tikzpicture}[remember picture,overlay]
+    \fill[sidebg] (current page.north west) ++(0,-2.4cm) rectangle ++(0.29\paperwidth,-\paperheight+2.4cm);
+\end{tikzpicture}
 
 % ===== 布局：左侧个人信息 + 右侧内容 =====
 \noindent
-\begin{minipage}[t]{0.28\textwidth}
-\vspace{-8pt}
-\begin{flushright}
-    \color{sidebg}\faMw\ \small 福州\\[8pt]
-    \color{sidebg}\faPh\ \small 15959150595\\[8pt]
-    \color{sidebg}\faEm\ \small\href{mailto:random25160765@gmail.com}{random25160765@gmail.com}\\[8pt]
-    \color{sidebg}\faGh\ \small\href{https://github.com/random25160765-collab}{random25160765-collab}\\[8pt]
-    \color{sidebg}\faRs\ \small\href{https://random25160765-collab.github.io}{Blog}
-\end{flushright}
+\begin{minipage}[t]{0.29\textwidth}
+\color{sidefg}
+\vspace{6pt}
+\raggedleft\small
+    \faMw\ 福州\\[6pt]
+    \faPh\ 15959150595\\[6pt]
+    \faEm\ \href{mailto:random25160765@gmail.com}{random25160765@gmail.com}\\[6pt]
+    \faGh\ \href{https://github.com/random25160765-collab}{random25160765-collab}\\[6pt]
+    \faRs\ \href{https://random25160765-collab.github.io}{Blog}
 \end{minipage}%
 \hspace{0.04\textwidth}%
-\begin{minipage}[t]{0.67\textwidth}
+\begin{minipage}[t]{0.66\textwidth}
+\small
+\vspace{2pt}
 
 \section{教育背景}
 \noindent\textbf{福州大学} \hfill \textit{2025.09 -- 至今}\\
-电子信息工程 · 本科\\
-大一在读，主修方向：集成电路与系统软件
+电子信息工程 · 本科 · 大一在读 · 主修方向：集成电路与系统软件
 
 \section{项目经历}
 
 \noindent\textbf{AI 加速卡建模项目} \hfill \textit{2026.06 -- 至今}\\
-\small QEMU 训练营项目阶段
-\begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=2pt]
+\footnotesize QEMU 训练营项目阶段
+\begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt, parsep=0pt]
     \item 基于 QEMU 虚拟 GPU 建模，从零搭建类 CUDA 风格的最小 AI 软件栈
     \item SIMT 核指令模拟器设计、设备驱动对接、算子库与运行时库开发
     \item 在虚拟 GPU 上成功跑通 CNN 推理完整流程
-    \item 技术栈：QEMU / C / 体系结构 / GPU 驱动 / AI 编译器
 \end{itemize}
 
-\vspace{6pt}
 \noindent\textbf{QEMU 训练营 2026} \hfill \textit{2026.04 -- 2026.06}\\
-\small GPU 方向专业阶段
-\begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=2pt]
+\footnotesize GPU 方向专业阶段
+\begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt, parsep=0pt]
     \item 完成 Vortex SimX 仿真引擎源码解读，分析 SimObject / SimPort / SimEvent 框架
     \item 实现 NEMU 风格宏系统，探索 Vortex / POCL 桥接方案
 \end{itemize}
 
-\vspace{6pt}
 \noindent\textbf{``一生一芯'' 计划} \hfill \textit{2025.12 -- 2026.02}\\
-\small EF 段学习
-\begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=2pt]
+\footnotesize EF 段学习
+\begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt, parsep=0pt]
     \item 完成处理器设计 EF 段课程，掌握数字电路、Verilog HDL、CPU 流水线基础
     \item 通过理论学习与实验验证，建立从 RTL 到 SoC 的完整认知链路
 \end{itemize}
 
-\vspace{6pt}
 \noindent\textbf{STM32 嵌入式开发} \hfill \textit{2025.10}\\
-\small 个人学习项目
-\begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=2pt]
+\footnotesize 个人学习项目
+\begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt, parsep=0pt]
     \item 学习 STM32 微控制器基础开发，掌握 GPIO、定时器、中断、串口通信
 \end{itemize}
 
 \section{技术能力}
 
-\noindent\textcolor{sidebg}{\textbf{语言}}\ \ C · Python · Verilog HDL · RISC-V 汇编\\[2pt]
-\textcolor{sidebg}{\textbf{体系}}\ \ RISC-V · SIMT · GPU 微架构 · 数字电路\\[2pt]
-\textcolor{sidebg}{\textbf{系统}}\ \ QEMU · Linux 驱动 · 设备模拟 · 运行时库\\[2pt]
-\textcolor{sidebg}{\textbf{工具}}\ \ Git · LaTeX · Makefile · GDB\\[2pt]
+\noindent\textcolor{sidebg}{\textbf{语言}}\ \ C · Python · Verilog HDL · RISC-V 汇编\\[1pt]
+\textcolor{sidebg}{\textbf{体系}}\ \ RISC-V · SIMT · GPU 微架构 · 数字电路\\[1pt]
+\textcolor{sidebg}{\textbf{系统}}\ \ QEMU · Linux 驱动 · 设备模拟 · 运行时库\\[1pt]
+\textcolor{sidebg}{\textbf{工具}}\ \ Git · LaTeX · Makefile · GDB\\[1pt]
 \textcolor{sidebg}{\textbf{AI}}\ \ 类 CUDA 运行时 · 算子库 · CNN 推理
 
 \section{自我评价}
-\small
+\footnotesize
 2025 年 8 月首次接触计算机，一年内从 Python 基础突破到 AI 加速卡系统级建模。注重工程验证，维护技术博客输出源码解读与实验总结。致力于集成电路与系统软件领域的核心技术研发。
 
 \end{minipage}
