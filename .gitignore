@@ -1,0 +1,22 @@
+# LaTeX 编译产物
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.xdv
+
+# 编辑器临时文件
+*~
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+Thumbs.db
