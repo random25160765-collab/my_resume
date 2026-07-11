@@ -11,6 +11,7 @@
 \usepackage{xcolor}
 \usepackage{fontspec}
 \usepackage{tikz}
+\usepackage{graphicx}
 
 % 图标
 \newfontfamily{\faSolid}[Path=../fonts/]{FontAwesome5Free-Solid-900.otf}
@@ -39,12 +40,13 @@
 
 % ===== 顶部横幅 =====
 \begin{tikzpicture}[remember picture,overlay]
-    \fill[sidebg] (current page.north west) rectangle ++(\paperwidth,-2.4cm);
+    \fill[sidebg] (current page.north west) rectangle ++(\paperwidth,-2.8cm);
 \end{tikzpicture}
 
-\vspace{0.8cm}
+\vspace{0.5cm}
 \begin{center}
-    {\fontsize{22pt}{26pt}\selectfont\bfseries\color{white} 郑文博}\\
+    \includegraphics[width=1.5cm,height=1.5cm,clip,trim=0 0 0 0]{../avatar.png}\\[4pt]
+    {\fontsize{20pt}{24pt}\selectfont\bfseries\color{white} 郑文博}\\
     \vspace{3pt}
     {\large\color{sidefg} 电子信息工程 · 福州大学 · 本科大一}
 \end{center}
@@ -57,7 +59,7 @@
 \vspace{-16pt}
 \begin{flushright}
     \color{sidebg}\faMw\ \small 福州\\[6pt]
-    \color{sidebg}\faPh\ \small 138-xxxx-xxxx\\[6pt]
+    \color{sidebg}\faPh\ \small 15959150595\\[6pt]
     \color{sidebg}\faEm\ \small\href{mailto:random25160765@gmail.com}{random25160765@gmail.com}\\[6pt]
     \color{sidebg}\faGh\ \small\href{https://github.com/random25160765-collab}{随机碰撞}\\[6pt]
     \color{sidebg}\faRs\ \small\href{https://random25160765-collab.github.io}{Blog}
