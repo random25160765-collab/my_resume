@@ -1,0 +1,26 @@
+\NeedsTeXFormat{LaTeX2e}[1994/06/01]
+\ProvidesPackage{zh_CN-Adobefonts_external}[Noto CJK font mapping]
+
+\RequirePackage{fontspec}
+\RequirePackage{xeCJK}
+
+% 使用系统安装的 Noto CJK 字体（开源版 Adobe 思源）
+\setCJKmainfont{Noto Serif CJK SC}[
+  BoldFont=Noto Sans CJK SC,
+  ItalicFont=AR PL KaitiM GB,
+  SmallCapsFont=Noto Sans CJK SC
+]
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+
+\setCJKfamilyfont{zhsong}{Noto Serif CJK SC}
+\setCJKfamilyfont{zhhei}{Noto Sans CJK SC}
+\setCJKfamilyfont{zhfs}{Noto Serif CJK SC}
+\setCJKfamilyfont{zhkai}{AR PL KaitiM GB}
+
+\newcommand*{\songti}{\CJKfamily{zhsong}}
+\newcommand*{\heiti}{\CJKfamily{zhhei}}
+\newcommand*{\kaishu}{\CJKfamily{zhkai}}
+\newcommand*{\fangsong}{\CJKfamily{zhfs}}
+
+\endinput

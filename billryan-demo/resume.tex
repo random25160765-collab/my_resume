@@ -1,0 +1,57 @@
+% !TEX program = xelatex
+\documentclass{resume}
+\usepackage{zh_CN-Adobefonts_external} % 中文支持（Noto CJK 字体映射）
+
+\begin{document}
+\pagenumbering{gobble}
+
+\name{郑文博}
+
+\basicInfo{
+  \email{your-email@example.com} \textperiodcentered\ 
+  \phone{138-xxxx-xxxx} \textperiodcentered\ 
+  \github[random25160765-collab]{https://github.com/random25160765-collab}}
+
+\section{\faGraduationCap\ 教育背景}
+\datedsubsection{\textbf{福州大学}, 福建, 中国}{2025.09 -- 至今}
+\textit{本科在读}，电子信息工程，主修方向：集成电路与系统软件
+
+\section{\faCogs\ 项目经历}
+
+\datedsubsection{\textbf{AI 加速卡建模项目}}{2026.06 -- 至今}
+\role{QEMU 训练营项目阶段}{}
+\begin{itemize}
+  \item 基于 QEMU 虚拟 GPU 建模，从零搭建类 CUDA 风格的最小 AI 软件栈
+  \item SIMT 核指令模拟器设计、设备驱动对接、算子库与运行时库开发
+  \item 在虚拟 GPU 上成功跑通 CNN 推理完整流程
+\end{itemize}
+
+\datedsubsection{\textbf{QEMU 训练营 2026}}{2026.04 -- 2026.06}
+\role{GPU 方向专业阶段}{}
+\begin{itemize}
+  \item 完成 Vortex SimX 仿真引擎源码解读，分析 SimObject/SimPort/SimEvent 框架
+  \item 实现 NEMU 风格宏系统，探索 Vortex/POCL 桥接方案
+\end{itemize}
+
+\datedsubsection{\textbf{``一生一芯'' 计划}}{2025.12 -- 2026.02}
+\role{EF 段学习}{}
+\begin{itemize}
+  \item 完成处理器设计 EF 段课程，掌握数字电路、Verilog HDL、CPU 流水线基础
+\end{itemize}
+
+\section{\faLightbulbO\ 技术能力}
+
+\begin{itemize}[parsep=0.5ex]
+  \item 编程语言：C · Python · Verilog HDL · RISC-V 汇编
+  \item 体系结构：RISC-V · SIMT · GPU 微架构 · 数字电路设计
+  \item 系统软件：QEMU · Linux 驱动 · 设备模拟 · 运行时库
+  \item 工具链：Git · LaTeX · Makefile · GDB
+\end{itemize}
+
+\section{\faInfo\ 其他}
+\begin{itemize}[parsep=0.5ex]
+  \item Blog: \url{https://random25160765-collab.github.io}
+  \item 2025 年 8 月首次接触计算机，一年内从 Python 基础突破到 AI 加速卡系统级建模
+\end{itemize}
+
+\end{document}
