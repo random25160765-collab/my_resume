@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>郑文博 - 简历</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
@@ -21,29 +22,47 @@ body {
     border-radius: 4px;
 }
 .header {
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     margin-bottom: 28px;
 }
+.header-info {
+    flex: 1;
+}
 .name {
-    font-size: 32px;
+    font-size: 24px;
     font-weight: 700;
     color: #1f4e79;
-    letter-spacing: 4px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 .subtitle {
     font-size: 15px;
     color: #555;
     margin-bottom: 10px;
 }
+.avatar-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    margin-left: 20px;
+}
 .links {
     font-size: 13px;
     color: #666;
+    line-height: 1.8;
+}
+.links i {
+    color: #1f4e79;
+    width: 18px;
+    text-align: center;
+    margin-right: 6px;
 }
 .links a {
     color: #0066cc;
     text-decoration: none;
-    margin: 0 8px;
 }
 .links a:hover { text-decoration: underline; }
 
@@ -116,8 +135,11 @@ li { margin-bottom: 2px; }
 .self-eval li { margin-bottom: 4px; }
 
 @media print {
+    @page { margin: 42px 0 10px 0; }
     body { background: #fff; padding: 0; }
-    .page { box-shadow: none; padding: 40px 50px; }
+    .page { box-shadow: none; padding: 32px 48px; }
+    .keep-together { page-break-inside: avoid; }
+    .entry, li { page-break-inside: avoid; }
 }
 </style>
 <base target="_blank">
@@ -126,16 +148,19 @@ li { margin-bottom: 2px; }
 <div class="page">
 
 <div class="header">
-    <div class="name">郑文博</div>
-    <div class="subtitle">福州大学 · 电子信息工程 · 本科大一</div>
-    <div class="links">
-        <a href="https://github.com/random25160765-collab">GitHub: random25160765-collab</a> |
-        <a href="https://random25160765-collab.github.io">Blog</a> |
-        <a href="mailto:your-email@example.com">your-email@example.com</a>
+    <div class="header-info">
+        <div class="name">郑文博</div>
+        <div class="subtitle">福州大学 · 电子信息工程 · 本科大一</div>
+        <div class="links">
+            <div><i class="fab fa-github"></i> <a href="https://github.com/random25160765-collab">random25160765-collab</a></div>
+            <div><i class="fas fa-rss"></i> <a href="https://random25160765-collab.github.io">random25160765-collab.github.io</a></div>
+            <div><i class="fas fa-envelope"></i> <a href="mailto:random25160765@gmail.com">random25160765@gmail.com</a></div>
+        </div>
     </div>
+    <img class="avatar-img" src="../avatar.png" alt="avatar">
 </div>
 
-<div class="section">
+<div class="section keep-together">
     <div class="section-title">教育背景</div>
     <div class="entry">
         <div class="entry-header">
@@ -150,32 +175,38 @@ li { margin-bottom: 2px; }
 </div>
 
 <div class="section">
-    <div class="section-title">项目经历</div>
+    <div class="section-title">个人经历</div>
 
     <div class="entry">
         <div class="entry-header">
-            <span class="entry-title">AI 加速卡建模项目</span>
+            <span class="entry-title">QEMU 训练营 2026 — 项目阶段</span>
             <span class="entry-date">2026.06 — 至今</span>
         </div>
-        <div class="entry-sub">QEMU 训练营项目阶段</div>
+        <div class="entry-sub">GPU 方向 · AI 加速卡建模</div>
         <ul>
-            <li>负责基于 QEMU 的虚拟 GPU 建模，从零搭建类 CUDA 风格的最小 AI 软件栈</li>
-            <li>完成 SIMT 核指令模拟器设计、设备驱动对接、算子库与运行时库开发</li>
-            <li>在虚拟 GPU 上成功跑通 CNN 推理的完整流程</li>
-            <li>技术栈：QEMU / C / 体系结构 / GPU 驱动 / AI 编译器</li>
+            <li>围绕 CXL Type-2 加速器建模、跨平台 GPGPU 仿真与 QEMU 设备模型，构建从 Guest 应用到 Host 后端执行的全链路异构计算系统</li>
+            <li>Guest 侧通过 libcuda.so Shim 拦截 CUDA 调用并转译为 CXL GPU 命令协议；中间层以 CXL Type-2 PCI 设备暴露 BAR 空间、MMIO、DMA 与 MSI-X 中断</li>
+            <li>Host 侧 QEMU 设备模型承接 CXL.cache / CXL.mem 协议处理，对接 hetGPU 后端、命令处理器与设备内存模型</li>
+            <li>功能验证：VM 内经 shim 路径完整跑通 Kimi K2.6 IQ1_M，确保 concordia 结果与 baseline 对齐</li>
+            <li>核心优化：围绕 Concordia AOF 与 CXLMemSim backing store，探索缓存、预取、io_uring、O_DIRECT、页大小等优化点，提升供数效率</li>
+            <li>JIT 方向：推进 ternary kernel 动态 codegen，tmatmul 以三值低比特方式执行，扩展 HetGPUBackendType / Concordia tmatmul 路径</li>
         </ul>
     </div>
 
     <div class="entry">
         <div class="entry-header">
-            <span class="entry-title">QEMU 训练营 2026</span>
+            <span class="entry-title">QEMU 训练营 2026 — 专业阶段</span>
             <span class="entry-date">2026.04 — 2026.06</span>
         </div>
-        <div class="entry-sub">GPU 方向专业阶段</div>
+        <div class="entry-sub">GPU 方向 · 虚拟 GPU 建模</div>
         <ul>
-            <li>完成 Vortex SimX 仿真引擎源码解读，深入分析 SimObject、SimPort、SimEvent 框架设计</li>
-            <li>实现 NEMU 风格宏系统，优化指令模拟器性能</li>
+            <li>负责基于 QEMU 的虚拟 GPU 建模，从零搭建类 CUDA 风格的最小 AI 软件栈</li>
+            <li>完成 SIMT 核指令模拟器设计、设备驱动对接、算子库与运行时库开发</li>
+            <li>在虚拟 GPU 上成功跑通 CNN 推理的完整流程</li>
+            <li>探索 Vortex SimX 仿真引擎框架设计</li>
+            <li>实现指令模拟器的性能优化</li>
             <li>探索 Vortex/POCL 桥接方案，搭建可观测系统辅助调试</li>
+            <li>技术栈：QEMU / C / 体系结构 / GPU 驱动 / AI 编译器</li>
         </ul>
     </div>
 
@@ -184,9 +215,9 @@ li { margin-bottom: 2px; }
             <span class="entry-title">"一生一芯" 计划</span>
             <span class="entry-date">2025.12 — 2026.02</span>
         </div>
-        <div class="entry-sub">EF 段学习</div>
+        <div class="entry-sub">预学习阶段</div>
         <ul>
-            <li>完成处理器设计 EF 段课程，掌握数字电路设计、Verilog HDL、CPU 流水线基础</li>
+            <li>完成“一生一芯” EF 段课程，掌握 C 语言、数字电路设计、Verilog HDL、体系结构基础</li>
             <li>通过理论学习与实验验证，建立从 RTL 到 SoC 的完整认知链路</li>
         </ul>
     </div>
@@ -203,24 +234,34 @@ li { margin-bottom: 2px; }
     </div>
 </div>
 
-<div class="section">
+<div class="section keep-together">
     <div class="section-title">技术能力</div>
     <table class="skills-table">
-        <tr><td>编程语言：</td><td>C / Python / Verilog HDL / 汇编（RISC-V）</td></tr>
-        <tr><td>体系结构：</td><td>RISC-V / SIMT / GPU 微架构 / 数字电路设计</td></tr>
+        <tr><td>编程语言：</td><td>C / C++ / Python / Verilog HDL</td></tr>
+        <tr><td>体系结构：</td><td>RISC-V / CXL / GPU 微架构 / 异构计算建模</td></tr>
         <tr><td>系统软件：</td><td>QEMU / Linux 驱动 / 设备模拟 / 运行时库</td></tr>
-        <tr><td>工具链：</td><td>Git / LaTeX / Makefile / GDB / 逻辑分析仪</td></tr>
-        <tr><td>AI 软件栈：</td><td>类 CUDA 运行时 / 算子库 / CNN 推理优化</td></tr>
+        <tr><td>工具链：</td><td>Git / Makefile / CMake / GDB</td></tr>
+        <tr><td>AI 辅助开发：</td><td>Codebuddy / Claude Code 等 AI 辅助开发工具</td></tr>
+        <tr><td>协作与平台：</td><td>Github 团队协作 / CNB 等云平台环境搭建</td></tr>
     </table>
 </div>
 
-<div class="section self-eval">
+<div class="section self-eval keep-together">
     <div class="section-title">自我评价</div>
     <ul>
-        <li><strong>学习能力强：</strong>2025 年 8 月首次接触计算机，一年内完成从 Python 基础到 AI 加速卡系统级建模的跨越</li>
-        <li><strong>工程实践导向：</strong>注重动手验证，所有学习均以可运行、可复现的项目为载体</li>
+        <li><strong>自学能力强：</strong>2025 年 8 月首次接触计算机，一年内完成从 Python 基础到 AI 加速卡系统级建模的跨越</li>
         <li><strong>技术写作习惯：</strong>维护技术博客（<a href="https://random25160765-collab.github.io">random25160765-collab.github.io</a>），定期输出源码解读与实验总结</li>
-        <li><strong>目标明确：</strong>致力于成为集成电路与系统软件领域的核心技术研发者</li>
+        <li><strong>信息获取与文献检索：</strong>习惯阅读英文技术文档，具备学术文献检索与综述能力，经常在 GitHub / AtomGit 上浏览 Trending 项目</li>
+        <li><strong>开源合作规范：</strong>了解常见开源协议，熟悉 Commit Message 规范与 PR Review 流程</li>
+    </ul>
+</div>
+
+<div class="section keep-together">
+    <div class="section-title">技术信念</div>
+    <ul>
+        <li>成为打通软硬件技术栈的研发工程师</li>
+        <li>深度参与开源社区建设，以高质量代码回馈开源事业</li>
+        <li>为国产基础软硬件技术栈贡献自己的力量</li>
     </ul>
 </div>
 
