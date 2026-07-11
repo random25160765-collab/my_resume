@@ -20,4 +20,4 @@ $(PDF_DIR)/%.pdf: $(SRC_DIR)/%.tex
 
 clean:
 	cd $(SRC_DIR) && $(LATEXMK) -C
-	@rm -f $(PDF_DIR)/*.aux $(PDF_DIR)/*.log $(PDF_DIR)/*.out $(PDF_DIR)/*.fls $(PDF_DIR)/*.fdb_latexmk $(PDF_DIR)/*.synctex.gz $(PDF_DIR)/*.xdv
+	@rm -f $(PDF_DIR)/*.pdf $(PDF_DIR)/*.aux $(PDF_DIR)/*.log $(PDF_DIR)/*.out $(PDF_DIR)/*.fls $(PDF_DIR)/*.fdb_latexmk $(PDF_DIR)/*.synctex.gz $(PDF_DIR)/*.xdv
