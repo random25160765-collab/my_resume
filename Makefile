@@ -5,9 +5,12 @@ PDFS     = $(patsubst $(SRC_DIR)/%.tex,$(PDF_DIR)/%.pdf,$(TEX))
 ENGINE   = xelatex
 LATEXMK  = latexmk -$(ENGINE) -interaction=nonstopmode
 
-.PHONY: all build clean
+.PHONY: all build clean pull
 
 all: build
+
+pull:
+	git pull origin main
 
 build: $(PDFS)
 
