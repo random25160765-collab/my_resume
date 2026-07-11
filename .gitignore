@@ -1,3 +1,6 @@
+# 第三方模板（仅参考）
+templates/
+
 # LaTeX 编译产物
 *.aux
 *.log
